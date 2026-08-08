@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { MapPin, CalendarClock } from 'lucide-react'
+import GoldDivider from './GoldDivider'
 
 interface EventDetailsProps {
   date: string
@@ -17,6 +17,9 @@ export default function EventDetailsSection({ date, location, address, mapUrl }:
     month: 'long',
     year: 'numeric'
   })
+  // Capitalize first letter of month
+  const displayDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1)
+
   const formattedTime = dateObj.toLocaleTimeString('pt-PT', {
     hour: '2-digit',
     minute: '2-digit'
@@ -28,40 +31,71 @@ export default function EventDetailsSection({ date, location, address, mapUrl }:
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 1, ease: 'easeOut' }}
-      className="w-full bg-ink-soft p-8 md:p-12 text-center"
+      className="w-full"
     >
-      <div className="flex items-center justify-center gap-4 mb-10">
-        <div className="h-px bg-gold-soft flex-1 max-w-[40px]" />
-        <h2 className="text-3xl md:text-4xl font-serif text-gold">A Celebração</h2>
-        <div className="h-px bg-gold-soft flex-1 max-w-[40px]" />
-      </div>
+      <h2 className="font-serif italic text-gold text-3xl md:text-4xl text-center mb-10">
+        Detalhes do Evento
+      </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div className="flex flex-col items-center">
-          <CalendarClock className="w-8 h-8 text-gold mb-4" strokeWidth={1} />
-          <h3 className="font-serif text-2xl text-bone mb-2">Quando</h3>
-          <p className="text-bone-dim">{formattedDate}</p>
-          <p className="text-bone-dim">às {formattedTime}h</p>
+      {/* Event card with ink-soft background */}
+      <div className="bg-ink-soft border border-gold-soft/40 p-8 md:p-12 text-center space-y-8">
+        {/* QUANDO */}
+        <div>
+          <p className="font-sans text-bone-dim text-xs uppercase tracking-[0.25em] mb-3">Quando</p>
+          <p className="font-serif text-bone text-2xl md:text-3xl mb-1">
+            {displayDate}
+          </p>
+          <p className="font-sans text-bone-dim text-sm">
+            Às {formattedTime} hrs
+          </p>
         </div>
 
-        <div className="flex flex-col items-center">
-          <MapPin className="w-8 h-8 text-gold mb-4" strokeWidth={1} />
-          <h3 className="font-serif text-2xl text-bone mb-2">Onde</h3>
-          <p className="text-bone-dim mb-1">{location}</p>
-          {address && <p className="text-bone-dim text-sm max-w-xs">{address}</p>}
-          
-          {mapUrl && (
+        {/* ONDE */}
+        <div>
+          <p className="font-sans text-bone-dim text-xs uppercase tracking-[0.25em] mb-3">Onde</p>
+          <p className="font-serif text-bone text-2xl md:text-3xl mb-1">
+            {location}
+          </p>
+          {address && (
+            <p className="font-sans text-bone-dim text-sm max-w-xs mx-auto">
+              {address}
+            </p>
+          )}
+        </div>
+
+        {/* Map button */}
+        {mapUrl && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
             <a
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 text-sm uppercase tracking-widest text-gold hover:text-gold-deep border-b border-gold pb-1 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3 border border-gold text-gold text-xs uppercase tracking-[0.2em] hover:bg-gold hover:text-ink transition-colors duration-300"
             >
-              Ver no Mapa
+              Ver Mapa
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 3v18" />
+              </svg>
             </a>
-          )}
-        </div>
+          </motion.div>
+        )}
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.5 }}
+        className="mt-12"
+      >
+        <GoldDivider />
+      </motion.div>
     </motion.section>
   )
 }

@@ -28,24 +28,23 @@ export default async function DashboardPage() {
   }
 
   return (
-    <main className="p-8 max-w-6xl mx-auto">
-      <div className="flex justify-between items-center mb-8">
-        <h2 className="text-3xl font-serif text-gold">Dashboard</h2>
-        <div className="space-x-4">
-          <Link href="/admin/evento" className="px-4 py-2 border border-bone-dim text-bone-dim uppercase tracking-widest text-xs hover:bg-bone-dim hover:text-ink transition-colors">
+    <main className="px-4 md:px-8 py-8 max-w-2xl mx-auto">
+      <div className="mb-10">
+        <h2 className="font-serif text-bone text-4xl md:text-5xl mb-2">Overview</h2>
+        <p className="text-bone-dim text-sm">Current RSVP status and guest metrics.</p>
+      </div>
+
+      {!coupleData ? (
+        <div className="bg-ink-soft border border-gold-soft/40 p-8 text-center space-y-4">
+          <p className="text-bone-dim">
+            Bem-vindo! Precisa de configurar os detalhes do casamento antes de ver estatísticas.
+          </p>
+          <Link
+            href="/admin/evento"
+            className="inline-block px-6 py-3 border border-gold text-gold text-xs uppercase tracking-[0.2em] hover:bg-gold hover:text-ink transition-colors"
+          >
             Configurar Evento
           </Link>
-          <Link href="/admin/convites" className="px-4 py-2 border border-gold text-gold uppercase tracking-widest text-xs hover:bg-gold hover:text-ink transition-colors">
-            Gerir Convites
-          </Link>
-        </div>
-      </div>
-      
-      {!coupleData ? (
-        <div className="bg-ink-soft border border-gold-soft p-8 text-center text-bone-dim">
-          Bem-vindo! Precisa de configurar os detalhes do casamento antes de ver estatísticas.
-          <br />
-          <Link href="/admin/evento" className="text-gold mt-4 inline-block hover:underline">Configurar Evento agora</Link>
         </div>
       ) : (
         <StatsCards stats={stats} />
@@ -53,4 +52,3 @@ export default async function DashboardPage() {
     </main>
   )
 }
-

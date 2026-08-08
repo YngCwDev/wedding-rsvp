@@ -28,16 +28,16 @@ Referência de sensação: convite de papel gravado a relevo dourado, não "app 
 
 ### 1.2 Paleta de cores
 
-| Token | Hex | Uso |
-|---|---|---|
-| `ink` | `#0A0A0A` | Fundo principal |
-| `ink-soft` | `#141414` | Fundo secundário (cards, secções alternadas) |
-| `bone` | `#F5F1E8` | Texto principal sobre fundo escuro |
-| `bone-dim` | `#C9C4B8` | Texto secundário/legendas |
-| `gold` | `#C9A227` | Acentos, ícones, linhas, CTA |
-| `gold-soft` | `#C9A22766` (40%) | Bordas, divisores subtis |
-| `gold-deep` | `#9C7D1A` | Hover states, texto sobre fundo claro |
-| `error` | `#8B3A3A` | Estados de erro (dessaturado, sem vermelho vivo) |
+| Token       | Hex               | Uso                                              |
+| ----------- | ----------------- | ------------------------------------------------ |
+| `ink`       | `#0A0A0A`         | Fundo principal                                  |
+| `ink-soft`  | `#141414`         | Fundo secundário (cards, secções alternadas)     |
+| `bone`      | `#F5F1E8`         | Texto principal sobre fundo escuro               |
+| `bone-dim`  | `#C9C4B8`         | Texto secundário/legendas                        |
+| `gold`      | `#C9A227`         | Acentos, ícones, linhas, CTA                     |
+| `gold-soft` | `#C9A22766` (40%) | Bordas, divisores subtis                         |
+| `gold-deep` | `#9C7D1A`         | Hover states, texto sobre fundo claro            |
+| `error`     | `#8B3A3A`         | Estados de erro (dessaturado, sem vermelho vivo) |
 
 ```ts
 // tailwind.config.ts
@@ -45,32 +45,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0A0A0A',
-        'ink-soft': '#141414',
-        bone: '#F5F1E8',
-        'bone-dim': '#C9C4B8',
-        gold: '#C9A227',
-        'gold-soft': 'rgba(201,162,39,0.4)',
-        'gold-deep': '#9C7D1A',
+        ink: "#0A0A0A",
+        "ink-soft": "#141414",
+        bone: "#F5F1E8",
+        "bone-dim": "#C9C4B8",
+        gold: "#C9A227",
+        "gold-soft": "rgba(201,162,39,0.4)",
+        "gold-deep": "#9C7D1A",
       },
       fontFamily: {
-        serif: ['var(--font-cormorant)', 'serif'],
-        sans: ['var(--font-inter)', 'sans-serif'],
+        serif: ["var(--font-cormorant)", "serif"],
+        sans: ["var(--font-inter)", "sans-serif"],
       },
     },
   },
-}
+};
 ```
 
 ### 1.3 Tipografia
 
-| Elemento | Fonte | Peso | Tamanho (mobile / desktop) |
-|---|---|---|---|
-| Nomes do casal (cover) | Cormorant Garamond | 400, italic | 40px / 72px |
-| Títulos de secção | Cormorant Garamond | 500 | 28px / 40px |
-| Corpo de texto | Inter | 300–400 | 16px / 18px |
-| Legendas / labels | Inter | 400, uppercase, tracking wide | 12px / 13px |
-| Data/hora destaque | Cormorant Garamond | 300 | 22px / 28px |
+| Elemento               | Fonte              | Peso                          | Tamanho (mobile / desktop) |
+| ---------------------- | ------------------ | ----------------------------- | -------------------------- |
+| Nomes do casal (cover) | Cormorant Garamond | 400, italic                   | 40px / 72px                |
+| Títulos de secção      | Cormorant Garamond | 500                           | 28px / 40px                |
+| Corpo de texto         | Inter              | 300–400                       | 16px / 18px                |
+| Legendas / labels      | Inter              | 400, uppercase, tracking wide | 12px / 13px                |
+| Data/hora destaque     | Cormorant Garamond | 300                           | 22px / 28px                |
 
 Fontes via `next/font/google`: `Cormorant_Garamond` e `Inter`.
 
@@ -279,46 +279,46 @@ couples (1) ──────< (N) invites (1) ──────< (1) rsvps
 
 Um registo por casamento (permite evoluir para SaaS multi-casal no futuro sem refactor).
 
-| Coluna | Tipo | Notas |
-|---|---|---|
-| `id` | `uuid` PK | `gen_random_uuid()` |
-| `auth_user_id` | `uuid` FK → `auth.users` | dono do convite |
-| `bride_name` | `text` | |
-| `groom_name` | `text` | |
-| `story` | `text` | narrativa livre |
-| `cover_photo_url` | `text` | Supabase Storage |
-| `gallery_urls` | `text[]` | array de URLs |
-| `event_date` | `timestamptz` | |
-| `event_location` | `text` | nome do local |
-| `event_address` | `text` | morada completa |
-| `map_url` | `text` | link Google Maps (opcional) |
-| `message_template` | `text` | com placeholders `{{nome_convidado}}`, `{{data}}`, `{{local}}` |
-| `created_at` | `timestamptz` | default `now()` |
+| Coluna             | Tipo                     | Notas                                                          |
+| ------------------ | ------------------------ | -------------------------------------------------------------- |
+| `id`               | `uuid` PK                | `gen_random_uuid()`                                            |
+| `auth_user_id`     | `uuid` FK → `auth.users` | dono do convite                                                |
+| `bride_name`       | `text`                   |                                                                |
+| `groom_name`       | `text`                   |                                                                |
+| `story`            | `text`                   | narrativa livre                                                |
+| `cover_photo_url`  | `text`                   | Supabase Storage                                               |
+| `gallery_urls`     | `text[]`                 | array de URLs                                                  |
+| `event_date`       | `timestamptz`            |                                                                |
+| `event_location`   | `text`                   | nome do local                                                  |
+| `event_address`    | `text`                   | morada completa                                                |
+| `map_url`          | `text`                   | link Google Maps (opcional)                                    |
+| `message_template` | `text`                   | com placeholders `{{nome_convidado}}`, `{{data}}`, `{{local}}` |
+| `created_at`       | `timestamptz`            | default `now()`                                                |
 
 ### 6.3 Tabela `invites`
 
-| Coluna | Tipo | Notas |
-|---|---|---|
-| `id` | `uuid` PK | |
-| `couple_id` | `uuid` FK → `couples` | `on delete cascade` |
-| `code` | `text` UNIQUE | nanoid, 8 chars, alfabeto sem ambiguidade |
-| `guest_name` | `text` | pode ser nome de família ("Família Machava") |
-| `type` | `text` CHECK | `'liberal' \| 'fechado'` |
-| `max_guests` | `int` | limite (fechado) ou teto opcional (liberal) |
-| `status` | `text` CHECK | `'pendente' \| 'confirmado' \| 'recusado'`, default `'pendente'` |
-| `created_at` | `timestamptz` | |
+| Coluna       | Tipo                  | Notas                                                            |
+| ------------ | --------------------- | ---------------------------------------------------------------- |
+| `id`         | `uuid` PK             |                                                                  |
+| `couple_id`  | `uuid` FK → `couples` | `on delete cascade`                                              |
+| `code`       | `text` UNIQUE         | nanoid, 8 chars, alfabeto sem ambiguidade                        |
+| `guest_name` | `text`                | pode ser nome de família ("Família Machava")                     |
+| `type`       | `text` CHECK          | `'liberal' \| 'fechado'`                                         |
+| `max_guests` | `int`                 | limite (fechado) ou teto opcional (liberal)                      |
+| `status`     | `text` CHECK          | `'pendente' \| 'confirmado' \| 'recusado'`, default `'pendente'` |
+| `created_at` | `timestamptz`         |                                                                  |
 
 ### 6.4 Tabela `rsvps`
 
-| Coluna | Tipo | Notas |
-|---|---|---|
-| `id` | `uuid` PK | |
-| `invite_id` | `uuid` FK → `invites` UNIQUE | 1:1 com convite |
-| `confirmed` | `boolean` | true = vai, false = não vai |
-| `num_guests` | `int` | default 1 |
-| `dietary_notes` | `text` | opcional |
-| `message` | `text` | opcional, mensagem livre ao casal |
-| `responded_at` | `timestamptz` | default `now()` |
+| Coluna          | Tipo                         | Notas                             |
+| --------------- | ---------------------------- | --------------------------------- |
+| `id`            | `uuid` PK                    |                                   |
+| `invite_id`     | `uuid` FK → `invites` UNIQUE | 1:1 com convite                   |
+| `confirmed`     | `boolean`                    | true = vai, false = não vai       |
+| `num_guests`    | `int`                        | default 1                         |
+| `dietary_notes` | `text`                       | opcional                          |
+| `message`       | `text`                       | opcional, mensagem livre ao casal |
+| `responded_at`  | `timestamptz`                | default `now()`                   |
 
 ### 6.5 DDL completo
 
@@ -483,4 +483,6 @@ SUPABASE_SERVICE_ROLE_KEY=   # apenas server-side, nunca no client
 
 ---
 
-*Fim do documento.*
+https://www.instagram.com/reel/DY2pdmDoAca/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==
+
+_Fim do documento._

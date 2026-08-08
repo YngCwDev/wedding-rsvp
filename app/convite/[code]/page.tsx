@@ -25,35 +25,42 @@ export default async function InvitePage({ params }: PageProps) {
   const invite = data[0]
 
   return (
-    <main className="w-full max-w-2xl mx-auto flex flex-col items-center overflow-x-hidden min-h-screen">
+    <main className="w-full max-w-[640px] mx-auto flex flex-col items-center overflow-x-hidden min-h-screen">
       <CoverSection
         bride={invite.bride_name}
         groom={invite.groom_name}
         date={invite.event_date}
         coverPhotoUrl={invite.cover_photo_url}
       />
-      
-      <div className="w-full px-6 py-24 space-y-32 flex flex-col items-center">
-        {invite.story && <StorySection story={invite.story} />}
-        
+
+      <div className="w-full px-6 py-20 md:py-32 space-y-24 md:space-y-40 flex flex-col items-center">
+        {invite.story && (
+          <StorySection
+            story={invite.story}
+            coverPhotoUrl={invite.cover_photo_url}
+          />
+        )}
+
         {invite.gallery_urls && invite.gallery_urls.length > 0 && (
           <GallerySection photos={invite.gallery_urls} />
         )}
-        
+
         <EventDetailsSection
           date={invite.event_date}
           location={invite.event_location}
           address={invite.event_address}
           mapUrl={invite.map_url}
         />
-        
+
         <FinalMessageSection
           template={invite.message_template}
           guestName={invite.guest_name}
           date={invite.event_date}
           location={invite.event_location}
+          brideName={invite.bride_name}
+          groomName={invite.groom_name}
         />
-        
+
         <RsvpForm invite={invite} />
       </div>
     </main>
