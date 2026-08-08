@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'submitRsvp'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { submitRsvp } from '@/lib/actions/rsvp'
 
